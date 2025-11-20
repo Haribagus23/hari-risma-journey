@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+@layer base {
+    :root {
+        /* Neo-futuristic Day Mode - Soft pastels with romance */
+        --background: 240 20% 98%;
+        --foreground: 260 30% 20%;
+        
+        /* Primary - Soft purple for romance */
+        --primary: 265 60% 65%;
+        --primary-foreground: 0 0% 100%;
+        --primary-glow: 265 80% 75%;
+        
+        /* Accent - Neon pink for futuristic touch */
+        --accent: 330 85% 70%;
+        --accent-foreground: 260 30% 20%;
+        --accent-glow: 330 100% 80%;
+        
+        /* Secondary - Soft cyan */
+        --secondary: 190 55% 75%;
+        --secondary-foreground: 260 30% 20%;
+        --secondary-glow: 190 70% 85%;
+        
+        /* Card and surfaces */
+        --card: 0 0% 100%;
+        --card-foreground: 260 30% 20%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 260 30% 20%;
+        
+        /* Muted elements */
+        --muted: 240 15% 92%;
+        --muted-foreground: 260 15% 45%;
+        
+        /* Borders and inputs */
+        --border: 240 20% 88%;
+        --input: 240 20% 88%;
+        --ring: 265 60% 65%;
+        
+        /* Destructive */
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        
+        /* Gradients for day mode - soft and romantic */
+        --gradient-primary: linear-gradient(135deg, hsl(265 60% 65%) 0%, hsl(330 85% 70%) 50%, hsl(190 55% 75%) 100%);
+        --gradient-hero: linear-gradient(180deg, hsl(240 20% 98%) 0%, hsl(265 40% 95%) 30%, hsl(330 40% 95%) 70%, hsl(240 20% 98%) 100%);
+        --gradient-glass: linear-gradient(135deg, hsla(265 60% 65% / 0.1) 0%, hsla(330 85% 70% / 0.1) 100%);
+        
+        /* Shadows for day mode - subtle */
+        --shadow-soft: 0 4px 24px hsla(265 60% 65% / 0.12);
+        --shadow-glow: 0 8px 32px hsla(330 85% 70% / 0.15);
+        --shadow-elegant: 0 10px 40px hsla(265 60% 65% / 0.18);
+        
+        --radius: 1rem;
+    }
+    
+    .dark {
+        /* Neo-futuristic Night Mode - Deep with neon */
+        --background: 260 50% 8%;
+        --foreground: 0 0% 98%;
+        
+        /* Primary - Neon purple for drama */
+        --primary: 265 100% 65%;
+        --primary-foreground: 0 0% 100%;
+        --primary-glow: 265 100% 70%;
+        
+        /* Accent - Electric pink */
+        --accent: 320 100% 65%;
+        --accent-foreground: 0 0% 100%;
+        --accent-glow: 320 100% 70%;
+        
+        /* Secondary - Neon cyan */
+        --secondary: 180 100% 55%;
+        --secondary-foreground: 0 0% 100%;
+        --secondary-glow: 180 100% 60%;
+        
+        /* Card and surfaces - dark glass */
+        --card: 260 40% 12%;
+        --card-foreground: 0 0% 98%;
+        --popover: 260 40% 12%;
+        --popover-foreground: 0 0% 98%;
+        
+        /* Muted elements */
+        --muted: 260 30% 18%;
+        --muted-foreground: 0 0% 65%;
+        
+        /* Borders and inputs */
+        --border: 260 30% 22%;
+        --input: 260 30% 22%;
+        --ring: 265 100% 65%;
+        
+        /* Destructive */
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        
+        /* Gradients for night mode - intense neon */
+        --gradient-primary: linear-gradient(135deg, hsl(265 100% 50%) 0%, hsl(320 100% 60%) 50%, hsl(180 100% 55%) 100%);
+        --gradient-hero: linear-gradient(180deg, hsl(260 50% 8%) 0%, hsl(265 60% 15%) 30%, hsl(320 50% 20%) 70%, hsl(260 50% 8%) 100%);
+        --gradient-glass: linear-gradient(135deg, hsla(265 100% 65% / 0.15) 0%, hsla(320 100% 65% / 0.15) 100%);
+        
+        /* Shadows for night mode - strong glow */
+        --shadow-soft: 0 4px 24px hsla(265 100% 65% / 0.3);
+        --shadow-glow: 0 8px 48px hsla(320 100% 65% / 0.4);
+        --shadow-elegant: 0 12px 64px hsla(265 100% 65% / 0.5);
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+}
+
+/* Glass morphism utilities */
+@layer utilities {
+    .glass {
+        background: hsla(var(--card) / 0.7);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid hsla(var(--border) / 0.3);
+    }
+    
+    .glass-strong {
+        background: hsla(var(--card) / 0.85);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid hsla(var(--border) / 0.4);
+    }
+    
+    .glass-light {
+        background: hsla(var(--card) / 0.5);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid hsla(var(--border) / 0.2);
+    }
+    
+    .neon-glow {
+        box-shadow: 0 0 20px hsla(var(--primary) / 0.4),
+                    0 0 40px hsla(var(--primary) / 0.2);
+    }
+    
+    .neon-text {
+        text-shadow: 0 0 10px hsla(var(--primary) / 0.6),
+                     0 0 20px hsla(var(--primary) / 0.4),
+                     0 0 30px hsla(var(--primary) / 0.2);
+    }
+    
+    .gradient-text {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+    animation: rotate 20s linear infinite;
+}
+
+/* Smooth transitions */
+button, a, .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
